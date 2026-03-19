@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UtopiaOS – Dashboard</title>
+  <meta name="description" content="UtopiaOS Dashboard – Design, simulate, and track your utopian solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/tour.css" />
+</head>
+<body class="dark-theme">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html" class="sidebar-logo-link">
+        <div class="logo-icon"><i class="fa-solid fa-infinity"></i></div>
+        <span class="logo-text">UtopiaOS</span>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">MAIN</div>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+        </a></li>
+        <li><a href="#" class="nav-item" data-page="problem-explorer" id="nav-problem-explorer">
+          <i class="fa-solid fa-magnifying-glass"></i><span>Problem Explorer</span>
+        </a></li>
+        <li><a href="#" class="nav-item" data-page="ai-builder" id="nav-ai-builder">
+          <i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Utopia Builder</span>
+          <span class="nav-badge">AI</span>
+        </a></li>
+        <li><a href="#" class="nav-item" data-page="simulator" id="nav-simulator">
+          <i class="fa-solid fa-chart-line"></i><span>Impact Simulator</span>
+        </a></li>
+      </ul>
+      <div class="nav-section-label">EXPLORE</div>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="nav-item" data-page="future-map" id="nav-future-map">
+          <i class="fa-solid fa-map-location-dot"></i><span>Future Map</span>
+        </a></li>
+        <li><a href="#" class="nav-item" data-page="compare" id="nav-compare">
+          <i class="fa-solid fa-scale-balanced"></i><span>Compare Worlds</span>
+        </a></li>
+        <li><a href="#" class="nav-item" data-page="saved-plans" id="nav-saved-plans">
+          <i class="fa-solid fa-floppy-disk"></i><span>Saved Plans</span>
+        </a></li>
+        <li><a href="#" class="nav-item" data-page="insights" id="nav-insights">
+          <i class="fa-solid fa-lightbulb"></i><span>Insights</span>
+        </a></li>
+      </ul>
+      <div class="nav-section-label">SYSTEM</div>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="nav-item" data-page="settings" id="nav-settings">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="user-info">
+          <div class="user-name">Visionary</div>
+          <div class="user-role">Future Designer</div>
+        </div>
+        <div class="user-score" id="sidebar-score">0</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper" id="main-wrapper">
+    <!-- Top Navbar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle Sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="page-breadcrumb">
+          <span class="breadcrumb-text" id="page-title">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search plans, problems..." id="global-search" />
+        </div>
+        <button class="topbar-icon-btn" id="btn-notifications" title="Notifications">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge">3</span>
+        </button>
+        <button class="topbar-icon-btn" id="btn-theme-toggle" title="Toggle Theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <a href="index.html" class="topbar-back-btn">
+          <i class="fa-solid fa-house"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Page Content Container -->
+    <main class="content-area" id="content-area">
+
+      <!-- ═══════════════════════════════════════ DASHBOARD PAGE ═══════════════════════════════════════ -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title-h1">Welcome back, Visionary 👋</h1>
+            <p class="page-subtitle">You're on track to design a better world. Here's your progress.</p>
+          </div>
+          <a href="#" class="btn-primary-small" data-page="ai-builder" id="dash-start-btn">
+            <i class="fa-solid fa-plus"></i> New Utopia Plan
+          </a>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+          <div class="summary-card">
+            <div class="sc-icon" style="background: rgba(124,58,237,0.15); color:#a78bfa">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="sc-info">
+              <div class="sc-value" id="sc-problems">0</div>
+              <div class="sc-label">Problems Explored</div>
+            </div>
+            <div class="sc-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +3</div>
+          </div>
+          <div class="summary-card">
+            <div class="sc-icon" style="background: rgba(6,182,212,0.15); color:#06b6d4">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div class="sc-info">
+              <div class="sc-value" id="sc-plans">0</div>
+              <div class="sc-label">Plans Created</div>
+            </div>
+            <div class="sc-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +1</div>
+          </div>
+          <div class="summary-card">
+            <div class="sc-icon" style="background: rgba(16,185,129,0.15); color:#10b981">
+              <i class="fa-solid fa-chart-bar"></i>
+            </div>
+            <div class="sc-info">
+              <div class="sc-value" id="sc-impact">0<span>%</span></div>
+              <div class="sc-label">Avg. Positive Impact</div>
+            </div>
+            <div class="sc-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12%</div>
+          </div>
+          <div class="summary-card">
+            <div class="sc-icon" style="background: rgba(245,158,11,0.15); color:#f59e0b">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div class="sc-info">
+              <div class="sc-value" id="sc-sustain">0</div>
+              <div class="sc-label">Sustainability Score</div>
+            </div>
+            <div class="sc-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +8</div>
+          </div>
+        </div>
+
+        <!-- Dashboard Main Grid -->
+        <div class="dashboard-grid">
+          <!-- Projected improvement chart -->
+          <div class="dash-card span-2">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-chart-line"></i> Projected Future Improvement</h3>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot" style="background:#7c3aed"></span>Today</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#06b6d4"></span>Future</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="dash-line-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Today vs Tomorrow snapshot -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-scale-balanced"></i> Today vs Tomorrow</h3>
+            </div>
+            <div class="today-tomorrow">
+              <div class="tt-item">
+                <div class="tt-label">Food Waste</div>
+                <div class="tt-bars">
+                  <div class="tt-bar now" style="width:72%"><span>72%</span></div>
+                  <div class="tt-bar future" style="width:18%"><span>18%</span></div>
+                </div>
+              </div>
+              <div class="tt-item">
+                <div class="tt-label">Air Quality</div>
+                <div class="tt-bars">
+                  <div class="tt-bar now" style="width:45%"><span>45%</span></div>
+                  <div class="tt-bar future" style="width:89%"><span>89%</span></div>
+                </div>
+              </div>
+              <div class="tt-item">
+                <div class="tt-label">Education Access</div>
+                <div class="tt-bars">
+                  <div class="tt-bar now" style="width:58%"><span>58%</span></div>
+                  <div class="tt-bar future" style="width:94%"><span>94%</span></div>
+                </div>
+              </div>
+              <div class="tt-item">
+                <div class="tt-label">Mental Wellness</div>
+                <div class="tt-bars">
+                  <div class="tt-bar now" style="width:40%"><span>40%</span></div>
+                  <div class="tt-bar future" style="width:78%"><span>78%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Utopian Priorities -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-star"></i> Top Utopian Priorities</h3>
+            </div>
+            <div class="priorities-list">
+              <div class="priority-item">
+                <div class="pi-rank">1</div>
+                <div class="pi-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="pi-info"><div class="pi-name">Climate Action</div><div class="pi-score">Impact: 94</div></div>
+                <div class="pi-bar-wrap"><div class="pi-bar" style="width:94%"></div></div>
+              </div>
+              <div class="priority-item">
+                <div class="pi-rank">2</div>
+                <div class="pi-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="pi-info"><div class="pi-name">Education Access</div><div class="pi-score">Impact: 88</div></div>
+                <div class="pi-bar-wrap"><div class="pi-bar" style="width:88%"></div></div>
+              </div>
+              <div class="priority-item">
+                <div class="pi-rank">3</div>
+                <div class="pi-icon"><i class="fa-solid fa-utensils"></i></div>
+                <div class="pi-info"><div class="pi-name">Food Waste</div><div class="pi-score">Impact: 82</div></div>
+                <div class="pi-bar-wrap"><div class="pi-bar" style="width:82%"></div></div>
+              </div>
+              <div class="priority-item">
+                <div class="pi-rank">4</div>
+                <div class="pi-icon"><i class="fa-solid fa-brain"></i></div>
+                <div class="pi-info"><div class="pi-name">Mental Health</div><div class="pi-score">Impact: 76</div></div>
+                <div class="pi-bar-wrap"><div class="pi-bar" style="width:76%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sustainability Trend Chart (NEW) -->
+          <div class="dash-card span-2">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-leaf"></i> Sustainability Trend</h3>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Sustainability Score</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="sustain-trend-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- AI Recommendation -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Recommendation</h3>
+              <span class="ai-badge">AI</span>
+            </div>
+            <div class="ai-rec-card">
+              <div class="ai-rec-icon"><i class="fa-solid fa-leaf"></i></div>
+              <div class="ai-rec-content">
+                <h4>Focus on Climate + Education Synergy</h4>
+                <p>Combining renewable energy curricula with community schools creates a multiplier effect. AI models show 2.4× the typical impact score.</p>
+                <div class="ai-rec-tags">
+                  <span>Climate</span><span>Education</span><span>High Priority</span>
+                </div>
+              </div>
+            </div>
+            <a href="#" class="rec-action-btn" data-page="ai-builder">
+              Start This Plan <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Simulation Readiness Score -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-gauge-high"></i> Simulation Readiness</h3>
+            </div>
+            <div class="readiness-dial-wrap">
+              <div class="chart-wrapper small">
+                <canvas id="readiness-chart" width="200"></canvas>
+              </div>
+              <div class="readiness-value" id="readiness-val">0</div>
+              <div class="readiness-label">/ 100</div>
+            </div>
+            <div class="readiness-items">
+              <div class="ri-item"><span>Data Sources</span><span class="ri-val ok">Ready</span></div>
+              <div class="ri-item"><span>Problem Selected</span><span class="ri-val warn">Pending</span></div>
+              <div class="ri-item"><span>AI Builder</span><span class="ri-val ok">Ready</span></div>
+              <div class="ri-item"><span>Simulator</span><span class="ri-val ok">Ready</span></div>
+            </div>
+          </div>
+
+          <!-- Activity Timeline (NEW) -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-clock-rotate-left"></i> Activity Timeline</h3>
+            </div>
+            <div class="activity-timeline" id="activity-timeline">
+              <!-- Timeline items injected by JS -->
+              <div class="loading-placeholder">Loading log...</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="dash-card span-3">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-bolt"></i> Quick Start</h3>
+            </div>
+            <div class="quick-actions">
+              <a href="#" class="qa-btn" data-page="problem-explorer">
+                <div class="qa-icon" style="background:rgba(124,58,237,0.15)"><i class="fa-solid fa-magnifying-glass" style="color:#a78bfa"></i></div>
+                <span>Explore Problems</span>
+              </a>
+              <a href="#" class="qa-btn" data-page="ai-builder">
+                <div class="qa-icon" style="background:rgba(6,182,212,0.15)"><i class="fa-solid fa-wand-magic-sparkles" style="color:#06b6d4"></i></div>
+                <span>Build Utopia</span>
+              </a>
+              <a href="#" class="qa-btn" data-page="simulator">
+                <div class="qa-icon" style="background:rgba(16,185,129,0.15)"><i class="fa-solid fa-chart-bar" style="color:#10b981"></i></div>
+                <span>Simulate Impact</span>
+              </a>
+              <a href="#" class="qa-btn" data-page="future-map">
+                <div class="qa-icon" style="background:rgba(245,158,11,0.15)"><i class="fa-solid fa-map-location-dot" style="color:#f59e0b"></i></div>
+                <span>Future Map</span>
+              </a>
+              <a href="#" class="qa-btn" data-page="compare">
+                <div class="qa-icon" style="background:rgba(239,68,68,0.15)"><i class="fa-solid fa-scale-balanced" style="color:#ef4444"></i></div>
+                <span>Compare Worlds</span>
+              </a>
+              <a href="#" class="qa-btn" data-page="insights">
+                <div class="qa-icon" style="background:rgba(168,85,247,0.15)"><i class="fa-solid fa-lightbulb" style="color:#a855f7"></i></div>
+                <span>View Insights</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ PROBLEM EXPLORER ═══════════════════════════════════════ -->
+      <div class="page" id="page-problem-explorer">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title-h1">Problem Explorer</h1>
+            <p class="page-subtitle">Select a global challenge to begin designing your utopian solution.</p>
+          </div>
+        </div>
+        <div class="problem-filter">
+          <button class="pf-btn active" data-filter="all">All</button>
+          <button class="pf-btn" data-filter="environment">Environment</button>
+          <button class="pf-btn" data-filter="social">Social</button>
+          <button class="pf-btn" data-filter="tech">Technology</button>
+          <button class="pf-btn" data-filter="health">Health</button>
+        </div>
+        <div class="problems-container" id="problems-container">
+          <!-- Problems injected by JS -->
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ AI BUILDER ═══════════════════════════════════════ -->
+      <div class="page" id="page-ai-builder">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title-h1">AI Utopia Builder</h1>
+            <p class="page-subtitle">Shape your vision and let AI structure it into a full implementation plan.</p>
+          </div>
+        </div>
+        <div class="builder-layout">
+          <!-- Left: Inputs -->
+          <div class="builder-inputs">
+            <div class="builder-form-card">
+              <div class="bfc-header">
+                <div class="bfc-num">01</div>
+                <h3>Define the Problem</h3>
+              </div>
+              <div class="form-group">
+                <label>Problem Area</label>
+                <select id="builder-problem" class="form-select">
+                  <option value="">Select a problem...</option>
+                  <option value="food-waste">🍽️ Food Waste</option>
+                  <option value="pollution">💨 Pollution</option>
+                  <option value="cybersecurity">🛡️ Cybersecurity</option>
+                  <option value="education">🎓 Education Access</option>
+                  <option value="mental-health">🧠 Mental Health</option>
+                  <option value="screen-time">📱 Screen Time Addiction</option>
+                  <option value="transport">🚌 Safe Transportation</option>
+                  <option value="community">👥 Community Safety</option>
+                  <option value="climate">🌍 Climate Action</option>
+                  <option value="healthcare">❤️ Healthcare Access</option>
+                  <option value="smart-cities">🏙️ Smart Cities</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Target Audience</label>
+                <select id="builder-audience" class="form-select">
+                  <option value="global">Global Population</option>
+                  <option value="city">Urban Communities</option>
+                  <option value="youth">Youth &amp; Students</option>
+                  <option value="rural">Rural Areas</option>
+                  <option value="elderly">Elderly Population</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Area of Impact</label>
+                <select id="builder-area" class="form-select">
+                  <option value="global">Global</option>
+                  <option value="national">National</option>
+                  <option value="regional">Regional</option>
+                  <option value="city">City-level</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="builder-form-card">
+              <div class="bfc-header">
+                <div class="bfc-num">02</div>
+                <h3>Describe Your Vision</h3>
+              </div>
+              <div class="form-group">
+                <label>Your Utopia Description</label>
+                <textarea id="builder-vision" class="form-textarea" placeholder="Describe the world you want to build. Be bold, be specific. What changes? Who benefits? What does daily life look like in your utopia?..." rows="5"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Urgency Level: <span id="urgency-val">Medium</span></label>
+                <input type="range" id="builder-urgency" min="1" max="5" value="3" class="form-range" />
+                <div class="range-labels"><span>Low</span><span>Critical</span></div>
+              </div>
+              <div class="form-group">
+                <label>Expected Timeframe</label>
+                <select id="builder-timeframe" class="form-select">
+                  <option value="5">5 Years</option>
+                  <option value="10" selected>10 Years</option>
+                  <option value="25">25 Years</option>
+                  <option value="50">50 Years</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="builder-form-card">
+              <div class="bfc-header">
+                <div class="bfc-num">03</div>
+                <h3>Innovation Parameters</h3>
+              </div>
+              <div class="form-group slider-group">
+                <label>Technology Level <span class="slider-val" id="technology-val">70</span></label>
+                <input type="range" id="slider-technology" min="0" max="100" value="70" class="form-range" />
+              </div>
+              <div class="form-group slider-group">
+                <label>Sustainability Level <span class="slider-val" id="sustainability-val">80</span></label>
+                <input type="range" id="slider-sustainability" min="0" max="100" value="80" class="form-range" />
+              </div>
+              <div class="form-group slider-group">
+                <label>Impact Priority <span class="slider-val" id="impact-priority-val">65</span></label>
+                <input type="range" id="slider-impact-priority" min="0" max="100" value="65" class="form-range" />
+              </div>
+              <div class="form-group slider-group">
+                <label>Community Involvement Level <span class="slider-val" id="community-val">75</span></label>
+                <input type="range" id="slider-community" min="0" max="100" value="75" class="form-range" />
+              </div>
+
+              <button class="btn-generate" id="btn-generate">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Generate Utopia Plan
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Output -->
+          <div class="builder-output" id="builder-output">
+            <div class="output-placeholder" id="output-placeholder">
+              <div class="placeholder-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <h3>Your Plan Appears Here</h3>
+              <p>Fill in the form and click Generate to build your AI-powered utopia plan.</p>
+            </div>
+            <div class="output-plan" id="output-plan" style="display:none">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ IMPACT SIMULATOR ═══════════════════════════════════════ -->
+      <div class="page" id="page-simulator">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title-h1">Impact Simulator</h1>
+            <p class="page-subtitle">Adjust parameters to simulate how your solution transforms the world.</p>
+          </div>
+          <div class="utopia-score-badge" id="utopia-score-badge">
+            <div class="usb-label">Utopia Index</div>
+            <div class="usb-value" id="utopia-score-val">0 / 100</div>
+          </div>
+        </div>
+        <div class="simulator-layout">
+          <!-- Controls -->
+          <div class="sim-controls">
+            <div class="sim-controls-card">
+              <h3><i class="fa-solid fa-sliders"></i> Simulation Parameters</h3>
+              <div class="sim-sliders" id="sim-sliders-container">
+                <!-- Sliders injected by JS -->
+              </div>
+              <button class="btn-sim-reset" id="btn-sim-reset">
+                <i class="fa-solid fa-rotate-left"></i> Reset All
+              </button>
+            </div>
+          </div>
+          <!-- Charts Output -->
+          <div class="sim-output">
+            <div class="sim-metrics-grid" id="sim-metrics-grid">
+              <!-- Metric cards injected by JS -->
+            </div>
+            <div class="sim-charts-grid">
+              <div class="sim-chart-card">
+                <h4>Outcome Breakdown</h4>
+                <div class="chart-wrapper">
+                  <canvas id="sim-bar-chart"></canvas>
+                </div>
+              </div>
+              <div class="sim-chart-card">
+                <h4>Progress Over Time</h4>
+                <div class="chart-wrapper">
+                  <canvas id="sim-line-chart"></canvas>
+                </div>
+              </div>
+              <div class="sim-chart-card">
+                <h4>Impact Radar</h4>
+                <div class="chart-wrapper">
+                  <canvas id="sim-radar-chart"></canvas>
+                </div>
+              </div>
+              <div class="sim-chart-card">
+                <h4>Resource Allocation</h4>
+                <div class="chart-wrapper">
+                  <canvas id="sim-donut-chart"></canvas>
+                </div>
+              </div>
+              <!-- Impact Gauges -->
+              <div class="sim-gauges-card">
+                <h4><i class="fa-solid fa-gauge-high"></i> Key Impact Gauges</h4>
+                <div class="sim-gauges-container" id="sim-gauges-container">
+                  <!-- Injected by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ FUTURE MAP ═══════════════════════════════════════ -->
+      <div class="page" id="page-future-map">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title-h1">Future Map</h1>
+            <p class="page-subtitle">Explore projected improvements across the globe in your utopian future.</p>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="map-sidebar">
+            <div class="map-filter-card">
+              <h4>Filter by Issue</h4>
+              <div class="map-filters" id="map-filters">
+                <button class="mf-btn active" data-issue="all">All Layers</button>
+                <button class="mf-btn" data-issue="pollution">Pollution Levels</button>
+                <button class="mf-btn" data-issue="food">Food Availability</button>
+                <button class="mf-btn" data-issue="cyber">Cyber Safety</button>
+                <button class="mf-btn" data-issue="education">Education Access</button>
+                <button class="mf-btn" data-issue="mental-health">Mental Health Index</button>
+                <button class="mf-btn" data-issue="sustainability">Sustainability Rating</button>
+              </div>
+            </div>
+            <div class="map-legend-card">
+              <h4>Impact Level</h4>
+              <div class="map-legend">
+                <div class="ml-item"><span class="ml-dot" style="background:#10b981"></span>Very High (80+)</div>
+                <div class="ml-item"><span class="ml-dot" style="background:#06b6d4"></span>High (60–79)</div>
+                <div class="ml-item"><span class="ml-dot" style="background:#f59e0b"></span>Medium (40–59)</div>
+                <div class="ml-item"><span class="ml-dot" style="background:#ef4444"></span>Low (&lt;40)</div>
+              </div>
+            </div>
+            <div class="map-region-detail" id="map-region-detail" style="display:none">
+              <!-- Injected by JS on click -->
+            </div>
+          </div>
+          <div class="map-main">
+            <div id="future-map-container" style="height:100%; min-height:500px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ COMPARE WORLDS ═══════════════════════════════════════ -->
+      <div class="page" id="page-compare">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title-h1">Compare Worlds</h1>
+            <p class="page-subtitle">See the transformation from today's reality to your designed future.</p>
+          </div>
+        </div>
+        <div class="compare-readiness">
+          <div class="cr-label">Overall Future Readiness</div>
+          <div class="cr-meter">
+            <div class="cr-bar" id="cr-bar"></div>
+          </div>
+          <div class="cr-value" id="cr-value">0%</div>
+        </div>
+        <div class="compare-layout" id="compare-layout">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ SAVED PLANS ═══════════════════════════════════════ -->
+      <div class="page" id="page-saved-plans">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title-h1">Saved Plans</h1>
+            <p class="page-subtitle">Your collection of utopian blueprints. Iterate, refine, and inspire.</p>
+          </div>
+          <a href="#" class="btn-primary-small" data-page="ai-builder">
+            <i class="fa-solid fa-plus"></i> New Plan
+          </a>
+        </div>
+        <div class="saved-plans-container" id="saved-plans-container">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ INSIGHTS ═══════════════════════════════════════ -->
+      <div class="page" id="page-insights">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title-h1">Insights</h1>
+            <p class="page-subtitle">AI-powered intelligence for decision-makers designing a better future.</p>
+          </div>
+        </div>
+        <div class="insights-layout" id="insights-layout">
+          <!-- Injected by JS -->
+        </div>
+        <!-- Insights Trend Chart -->
+        <div class="dash-card" style="margin-top:20px">
+          <div class="dash-card-header">
+            <h3><i class="fa-solid fa-chart-area"></i> Future Trend Trajectory</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Positive Trends</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span>Risk Areas</span>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="insights-trend-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ SETTINGS ═══════════════════════════════════════ -->
+      <div class="page" id="page-settings">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title-h1">Settings</h1>
+            <p class="page-subtitle">Customize your UtopiaOS experience.</p>
+          </div>
+        </div>
+        <div class="settings-layout">
+          <div class="settings-card">
+            <h3>Appearance</h3>
+            <div class="settings-item">
+              <div class="si-info">
+                <div class="si-label">Dark Mode</div>
+                <div class="si-desc">Use the dark theme across the platform</div>
+              </div>
+              <div class="toggle-switch active" id="toggle-dark" data-setting="dark"></div>
+            </div>
+            <div class="settings-item">
+              <div class="si-info">
+                <div class="si-label">Animations</div>
+                <div class="si-desc">Enable smooth transitions and animated charts</div>
+              </div>
+              <div class="toggle-switch active" id="toggle-animations" data-setting="animations"></div>
+            </div>
+          </div>
+          <div class="settings-card">
+            <h3>Data & Plans</h3>
+            <div class="settings-item">
+              <div class="si-info">
+                <div class="si-label">Export Plans (JSON)</div>
+                <div class="si-desc">Download all saved utopia plans as JSON</div>
+              </div>
+              <button class="btn-setting-action" id="btn-export">
+                <i class="fa-solid fa-download"></i> Export
+              </button>
+            </div>
+            <div class="settings-item">
+              <div class="si-info">
+                <div class="si-label">Export Report (PDF)</div>
+                <div class="si-desc">Print a formatted utopia impact report</div>
+              </div>
+              <button class="btn-setting-action" id="btn-export-pdf">
+                <i class="fa-solid fa-file-pdf"></i> Print PDF
+              </button>
+            </div>
+            <div class="settings-item">
+              <div class="si-info">
+                <div class="si-label">Load Demo Scenarios</div>
+                <div class="si-desc">Reset with 3 pre-built demo scenarios</div>
+              </div>
+              <button class="btn-setting-action" id="btn-load-demos">
+                <i class="fa-solid fa-rotate"></i> Load
+              </button>
+            </div>
+            <div class="settings-item">
+              <div class="si-info">
+                <div class="si-label">Reset All Data</div>
+                <div class="si-desc">Clear all saved plans and reset to defaults</div>
+              </div>
+              <button class="btn-setting-action danger" id="btn-reset-data">
+                <i class="fa-solid fa-trash"></i> Reset
+              </button>
+            </div>
+          </div>
+          <div class="settings-card">
+            <h3>Profile Preferences</h3>
+            <div class="settings-item">
+              <div class="si-info">
+                <div class="si-label">Display Name</div>
+                <div class="si-desc">Your visionary identity in the platform</div>
+              </div>
+              <input type="text" class="settings-input" id="pref-name" value="Visionary" />
+            </div>
+            <div class="settings-item">
+              <div class="si-info">
+                <div class="si-label">Focus Area</div>
+                <div class="si-desc">Your primary area of utopian design</div>
+              </div>
+              <select class="settings-select" id="pref-focus">
+                <option>Climate Action</option>
+                <option>Food Systems</option>
+                <option>Mental Health</option>
+                <option>Education</option>
+                <option>Community Safety</option>
+              </select>
+            </div>
+          </div>
+          <div class="settings-card badges-card">
+            <h3>Earned Badges</h3>
+            <div class="badges-grid" id="badges-grid">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Plan View Modal -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

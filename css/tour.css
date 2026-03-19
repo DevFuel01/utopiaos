@@ -1,0 +1,114 @@
+/* UtopiaOS Dashboard Tour / Tooltips */
+
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.tour-tooltip {
+  position: absolute;
+  background: #1e1e2d;
+  border: 1px solid rgba(124,58,237,0.5);
+  border-radius: 12px;
+  padding: 20px;
+  width: 280px;
+  pointer-events: auto;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 20px rgba(124,58,237,0.2);
+  animation: tooltipBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 10001;
+}
+
+@keyframes tooltipBounce {
+  from { opacity: 0; transform: scale(0.8) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.tour-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tour-text {
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.tour-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tour-step-count {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.tour-btn {
+  background: var(--gradient-main);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Tooltip Arrow */
+.tour-tooltip::after {
+  content: '';
+  position: absolute;
+  border: 8px solid transparent;
+}
+
+/* Positions */
+.tour-tooltip.bottom::after {
+  border-bottom-color: #1e1e2d;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tour-tooltip.top::after {
+  border-top-color: #1e1e2d;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tour-tooltip.left::after {
+  border-left-color: #1e1e2d;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.tour-tooltip.right::after {
+  border-right-color: #1e1e2d;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Highlighted Focus */
+.tour-focus {
+  position: relative;
+  z-index: 10002 !important;
+  box-shadow: 0 0 0 4px rgba(124,58,237,0.5), 0 0 30px rgba(124,58,237,0.3) !important;
+  pointer-events: none;
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UtopiaOS – Design the Future You Want</title>
+  <meta name="description" content="UtopiaOS is an AI-powered future-design and impact simulation platform. Build a world with less waste, less harm, and more possibility." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+  <!-- Animated Background Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon"><i class="fa-solid fa-infinity"></i></span>
+        <span class="logo-text">UtopiaOS</span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#problems">Challenges</a></li>
+        <li><a href="#demo">Demo</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn-nav-cta" id="start-designing-nav">Start Designing</a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-star"></i>
+        <span>YOUtopia Hackathon 2026</span>
+      </div>
+      <h1 class="hero-title">
+        Design the<br />
+        <span class="gradient-text" id="typed-text">Future You Want.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Build a world with less waste, less harm, and more possibility.<br />
+        UtopiaOS turns bold ideas into interactive future simulations.
+      </p>
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn-primary" id="hero-start-btn">
+          <i class="fa-solid fa-rocket"></i>
+          Start Designing
+        </a>
+        <a href="#demo" class="btn-secondary" id="explore-btn">
+          <i class="fa-solid fa-play"></i>
+          Explore Futures
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-num" data-count="10">0</span>
+          <span class="stat-label">Challenge Areas</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num" data-count="3">0</span>
+          <span class="stat-label">Demo Scenarios</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num" data-count="100">0</span>
+          <span class="stat-label">% Open Source</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-cluster">
+        <div class="floating-card card-1">
+          <div class="fc-icon"><i class="fa-solid fa-leaf"></i></div>
+          <div class="fc-label">Planet Health</div>
+          <div class="fc-value">+74%</div>
+          <div class="fc-bar"><div class="fc-bar-fill" style="width:74%"></div></div>
+        </div>
+        <div class="floating-card card-2">
+          <div class="fc-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="fc-label">Mental Wellness</div>
+          <div class="fc-value">+61%</div>
+          <div class="fc-bar"><div class="fc-bar-fill" style="width:61%"></div></div>
+        </div>
+        <div class="floating-card card-3">
+          <div class="fc-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="fc-label">Cyber Safety</div>
+          <div class="fc-value">+88%</div>
+          <div class="fc-bar"><div class="fc-bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="floating-card card-4">
+          <div class="fc-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="fc-label">Education Access</div>
+          <div class="fc-value">+92%</div>
+          <div class="fc-bar"><div class="fc-bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="hero-orb orb-main">
+          <div class="orb-inner">
+            <i class="fa-solid fa-infinity"></i>
+            <span>UtopiaOS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Platform Features</span>
+        <h2>Everything You Need to<br /><span class="gradient-text">Redesign the World</span></h2>
+        <p>A full suite of tools that transforms visionary thinking into measurable impact.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-delay="0">
+          <div class="feature-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+          <h3>AI Utopia Builder</h3>
+          <p>Guided AI experience that turns your vision into a detailed, structured utopian plan with implementation phases and success metrics.</p>
+          <div class="feature-tag">AI-Powered</div>
+        </div>
+        <div class="feature-card" data-delay="100">
+          <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Impact Simulator</h3>
+          <p>Adjust parameters like AI adoption, community trust, and funding to simulate how your solution reshapes the world in real time.</p>
+          <div class="feature-tag">Live Charts</div>
+        </div>
+        <div class="feature-card" data-delay="200">
+          <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3>Future Map</h3>
+          <p>Interactive global map showing projected improvements by region. Click cities to see readiness levels and future scores.</p>
+          <div class="feature-tag">Interactive</div>
+        </div>
+        <div class="feature-card" data-delay="300">
+          <div class="feature-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3>Compare Worlds</h3>
+          <p>Side-by-side panels showing today's reality vs your designed future. Animated transitions make the transformation unforgettable.</p>
+          <div class="feature-tag">Visual</div>
+        </div>
+        <div class="feature-card" data-delay="400">
+          <div class="feature-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <h3>Problem Explorer</h3>
+          <p>Deep dive into 11 real-world challenges with current impact stats, future opportunity scores, and direct design pathways.</p>
+          <div class="feature-tag">Data-Driven</div>
+        </div>
+        <div class="feature-card" data-delay="500">
+          <div class="feature-icon"><i class="fa-solid fa-floppy-disk"></i></div>
+          <h3>Saved Plans</h3>
+          <p>Build and save multiple utopia plans locally. Track your progress, iterate your vision, and present your portfolio.</p>
+          <div class="feature-tag">Local Storage</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Process</span>
+        <h2>From Vision to<br /><span class="gradient-text">Simulation in Minutes</span></h2>
+        <p>A simple, powerful flow that makes future-design accessible to everyone.</p>
+      </div>
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <div class="step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <h3>Choose a Problem</h3>
+            <p>Select from 11 real-world challenges — food waste, cybercrime, climate change, and more.</p>
+          </div>
+        </div>
+        <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <div class="step-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+            <h3>Describe Your Vision</h3>
+            <p>Define your utopia. Who benefits, what changes, and how does the world look different?</p>
+          </div>
+        </div>
+        <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>AI Generates Plan</h3>
+            <p>Our AI structures your vision into innovations, phases, risks, and success metrics.</p>
+          </div>
+        </div>
+        <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <div class="step-icon"><i class="fa-solid fa-chart-bar"></i></div>
+            <h3>Simulate Impact</h3>
+            <p>Adjust variables and watch charts update live. Measure your world's transformation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Categories Preview -->
+  <section class="problems" id="problems">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Challenge Areas</span>
+        <h2>Real Problems.<br /><span class="gradient-text">Utopian Solutions.</span></h2>
+        <p>Pick a global challenge and start designing the world you want to live in.</p>
+      </div>
+      <div class="problems-grid">
+        <div class="problem-chip"><i class="fa-solid fa-utensils"></i> Food Waste</div>
+        <div class="problem-chip"><i class="fa-solid fa-wind"></i> Pollution</div>
+        <div class="problem-chip"><i class="fa-solid fa-shield-halved"></i> Cybersecurity</div>
+        <div class="problem-chip"><i class="fa-solid fa-graduation-cap"></i> Education Access</div>
+        <div class="problem-chip"><i class="fa-solid fa-brain"></i> Mental Health</div>
+        <div class="problem-chip"><i class="fa-solid fa-mobile-screen-button"></i> Screen Addiction</div>
+        <div class="problem-chip"><i class="fa-solid fa-car"></i> Safe Transport</div>
+        <div class="problem-chip"><i class="fa-solid fa-people-group"></i> Community Safety</div>
+        <div class="problem-chip"><i class="fa-solid fa-earth-americas"></i> Climate Action</div>
+        <div class="problem-chip"><i class="fa-solid fa-heart-pulse"></i> Healthcare Access</div>
+        <div class="problem-chip"><i class="fa-solid fa-city"></i> Smart Cities</div>
+      </div>
+      <div class="problems-cta">
+        <a href="dashboard.html" class="btn-primary" id="explore-problems-btn">
+          <i class="fa-solid fa-arrow-right"></i> Explore All Challenges
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Preview -->
+  <section class="demo-preview" id="demo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Demo Scenarios</span>
+        <h2>See Futures<br /><span class="gradient-text">Already Designed</span></h2>
+        <p>Three ready-to-explore utopia plans showing the power of the platform.</p>
+      </div>
+      <div class="demo-cards">
+        <div class="demo-card">
+          <div class="demo-card-header" style="background: linear-gradient(135deg, #11998e, #38ef7d)">
+            <i class="fa-solid fa-utensils"></i>
+            <span class="demo-tag">Food Systems</span>
+          </div>
+          <div class="demo-card-body">
+            <h3>Zero Food Waste City</h3>
+            <p>Smart redistribution networks, surplus tracking, and AI-optimized supply chains eliminate hunger while reducing landfill waste by 78%.</p>
+            <div class="demo-metrics">
+              <div class="demo-metric"><span class="dm-val">78%</span><span class="dm-lbl">Waste Reduced</span></div>
+              <div class="demo-metric"><span class="dm-val">92</span><span class="dm-lbl">Utopia Score</span></div>
+              <div class="demo-metric"><span class="dm-val">2M+</span><span class="dm-lbl">People Fed</span></div>
+            </div>
+            <a href="dashboard.html" class="demo-btn">Explore Plan <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="demo-card featured">
+          <div class="demo-card-header" style="background: linear-gradient(135deg, #667eea, #764ba2)">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span class="demo-tag">Digital Wellness</span>
+          </div>
+          <div class="demo-card-body">
+            <h3>Healthy Digital Habits</h3>
+            <p>Personalized digital-wellness coaching, AI screen-time management, and community accountability systems restore productivity and mental wellbeing.</p>
+            <div class="demo-metrics">
+              <div class="demo-metric"><span class="dm-val">61%</span><span class="dm-lbl">Productivity Up</span></div>
+              <div class="demo-metric"><span class="dm-val">85</span><span class="dm-lbl">Utopia Score</span></div>
+              <div class="demo-metric"><span class="dm-val">-3h</span><span class="dm-lbl">Daily Screen Time</span></div>
+            </div>
+            <a href="dashboard.html" class="demo-btn">Explore Plan <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="demo-card">
+          <div class="demo-card-header" style="background: linear-gradient(135deg, #f7971e, #ffd200)">
+            <i class="fa-solid fa-bus-simple"></i>
+            <span class="demo-tag">Transportation</span>
+          </div>
+          <div class="demo-card-body">
+            <h3>Clean Transport Future</h3>
+            <p>Zero-emission autonomous fleets, smart route planning, and integrated cycling infrastructure reduce urban CO₂ by 85% and reshape city living.</p>
+            <div class="demo-metrics">
+              <div class="demo-metric"><span class="dm-val">85%</span><span class="dm-lbl">CO₂ Reduced</span></div>
+              <div class="demo-metric"><span class="dm-val">89</span><span class="dm-lbl">Utopia Score</span></div>
+              <div class="demo-metric"><span class="dm-val">3x</span><span class="dm-lbl">Air Quality</span></div>
+            </div>
+            <a href="dashboard.html" class="demo-btn">Explore Plan <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-glow"></div>
+        <h2>Ready to design<br /><span class="gradient-text">your utopia?</span></h2>
+        <p>Join the movement of forward-thinkers reshaping tomorrow. Your vision deserves a platform.</p>
+        <a href="dashboard.html" class="btn-primary btn-large" id="final-cta-btn">
+          <i class="fa-solid fa-rocket"></i>
+          Start Designing Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <span class="logo-icon"><i class="fa-solid fa-infinity"></i></span>
+            <span class="logo-text">UtopiaOS</span>
+          </div>
+          <p>Design the future you want. Build a world with less waste, less harm, and more possibility.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Platform</h4>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.html#problem-explorer">Problem Explorer</a>
+            <a href="dashboard.html#ai-builder">AI Builder</a>
+            <a href="dashboard.html#simulator">Impact Simulator</a>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="dashboard.html#future-map">Future Map</a>
+            <a href="dashboard.html#compare">Compare Worlds</a>
+            <a href="dashboard.html#insights">Insights</a>
+            <a href="dashboard.html#saved-plans">Saved Plans</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 UtopiaOS — YOUtopia Hackathon Project</span>
+        <span>Built with <i class="fa-solid fa-heart" style="color:#f472b6"></i> for a better world</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>
