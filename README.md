@@ -56,8 +56,6 @@ Built for: **YOUtopia: Designing the Future You Want**
 
 **UtopiaOS** is a premium, AI-powered future-design and impact simulation platform. Conceived for the **YOUtopia Hackathon 2026**, it empowers users to transform global challenges into systemic utopian solutions through intelligent design and real-world impact modeling.
 
-![UtopiaOS Preview](https://via.placeholder.com/1200x600/0a0a14/f1f5f9?text=UtopiaOS+Interface+Preview)
-
 ---
 
 ## 🌟 Vision
